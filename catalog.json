@@ -118,5 +118,13 @@
     "desc": "大小の歯車がかみ合い、時を刻みながら回り続けます。",
     "exe": "BrassClock.exe",
     "android": true
+  },
+  {
+    "slug": "snow",
+    "title": "雪の森の時計",
+    "kind": "雪景色",
+    "desc": "冬の森に雪が降り、木々の枝に積もった雪が時刻を描きます。",
+    "exe": "SnowClock.exe",
+    "android": true
   }
 ]

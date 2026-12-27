@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>手しごとの時計 ｜ Atelier Clock · Hideto Ogawa</title>
-<meta name="description" content="ひと筆ずつ、一片ずつ、時刻をつくる15のアニメーション時計。ブラウザで試して、作品ごとにダウンロードできます。">
+<meta name="description" content="ひと筆ずつ、一片ずつ、時刻をつくる16のアニメーション時計。ブラウザで試して、作品ごとにダウンロードできます。">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1f3732;background:#faf8f1;font:15px/1.7 system-ui,'Yu Gothic',sans-serif}main,header,footer{width:min(1240px,92%);margin:auto}a{color:inherit;text-underline-offset:4px}header,footer,.row,nav,.links,.meta,.brand{display:flex;align-items:center;flex-wrap:wrap}header,footer,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #acb7a9;font-size:13px}.brand{font:italic 24px Georgia,serif;gap:11px}header a,footer a{text-decoration:none}header nav{gap:24px}
 h1,h2{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif;line-height:1.3}h1{font-size:clamp(36px,4vw,60px);letter-spacing:.06em;margin:0 0 12px}h2{font-size:25px;margin:6px 0 10px}section{padding:44px 0 30px}p{margin:0;color:#4e5e55}section p{font-size:16px}details{margin-bottom:22px;border-bottom:1px solid #d6d6c7;padding:0 0 15px}summary{cursor:pointer;font-weight:600;font-size:14px}details p{margin:10px 0;max-width:890px}
@@ -11,13 +11,13 @@ footer{border-top:1px solid #b7bda9;margin-top:60px;padding:27px 0 44px;gap:14px
 @media(max-width:750px){.grid{grid-template-columns:1fr;gap:35px}section{padding:28px 0 22px}header nav{gap:10px}.brand{font-size:19px}.row nav{gap:5px}button{font-size:13px;padding:5px 10px}.links a{padding:8px;font-size:12px}section p{font-size:14px}header{padding:16px 0}output{font-size:15px}}
 </style></head><body>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235148" stroke-width="1.7"><circle cx="16" cy="16" r="14"/><path d="M16 5v3m0 16v3M5 16h3m16 0h3M16 9v7l6 4"/><circle cx="16" cy="16" r="2" stroke="#a4452b" fill="#a4452b"/><symbol id="dl" viewBox="0 0 16 16"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol></svg>Atelier Clock</div><nav><a href="#guide" onclick="document.querySelector('details').open=true">使い方</a><a href="https://github.com/ogawahideto/AtelierClock">GitHub ↗</a></nav></header>
-<main><section><h1>手しごとの時計</h1><p>ひと筆ずつ、一片ずつ。時刻をつくる15の時計。<br>好きな絵を選ぶと、今の時刻で動き始めます。</p></section>
+<main><section><h1>手しごとの時計</h1><p>ひと筆ずつ、一片ずつ。時刻をつくる16の時計。<br>好きな絵を選ぶと、今の時刻で動き始めます。</p></section>
 <details id="guide"><summary>ダウンロードと壁紙の設定方法</summary>
 <p><b>ブラウザ</b>　画像を押すと別タブで時計が開きます。HTMLを保存すればオフラインでも使えます。</p>
 <p><b>Windows 10 / 11（x64）</b>　ZIPを展開して中のEXEを起動します。通知領域のアイコンから終了や自動起動の設定ができます。WebView2 が必要です。EXEはコード署名されていません。安全性を確認のうえご利用ください。</p>
 <p><b>Android 8以降</b>　全作品がライブ壁紙対応端末用のAPKを提供しています。ファイルを確認してインストールし、アプリを開いて壁紙を設定します。省電力設定によって動きが短くなる場合があります。</p>
 <p><b>ソース</b>　各作品のコードと素材を個別のZIPにまとめています。<a href="SHA256SUMS.txt">ファイルのSHA-256一覧</a></p></details>
-<div class="row"><nav aria-label="絞り込み"><button aria-pressed="true" data-key="all">すべて</button><button data-key="paint">絵画と砂</button><button data-key="carve">彫刻</button><button data-key="craft">鳥と手しごと</button><button data-key="android">Android 対応</button></nav><output>15 / 15</output></div>
+<div class="row"><nav aria-label="絞り込み"><button aria-pressed="true" data-key="all">すべて</button><button data-key="paint">絵画と砂</button><button data-key="carve">彫刻</button><button data-key="craft">自然と手しごと</button><button data-key="android">Android 対応</button></nav><output>16 / 16</output></div>
 <div class="grid"><!--cards--></div></main>
 <footer><div><i>Hideto Ogawa</i>　 Created with Codex</div><a href="#">ページの先頭へ ↑</a></footer>
 <script>
@@ -25,6 +25,6 @@ for(const button of document.querySelectorAll('button'))button.onclick=()=>{
  const k=button.dataset.key
  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
  for(const a of document.querySelectorAll('article'))a.hidden=!(k==='all'||a.dataset.group===k||k==='android'&&a.dataset.apk==='1')
- document.querySelector('output').textContent=document.querySelectorAll('article:not([hidden])').length+' / 15'
+ document.querySelector('output').textContent=document.querySelectorAll('article:not([hidden])').length+' / 16'
 }
 </script></body></html>
