@@ -1,0 +1,202 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大工の時計</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#19282b;overflow:hidden}canvas{display:block;width:100vw;height:100dvh}
+</style><canvas></canvas><script>
+const wood=[[[-31.5,141.5,-2.84868025606427,65.80273550544841],[31.5,141.5,2.84868025606427,65.80273550544841],[-77,98,-1.9614033704925835,73.53910524340095],[77,98,1.9614033704925835,73.53910524340095],[-91,15,-1.5707963267948966,98],[91,15,1.5707963267948966,98],[-76.5,-69,-1.178035661157575,75.76938695805846],[76.5,-69,1.178035661157575,75.76938695805846],[-31,-115,-0.3409789534963494,65.78753681359412],[31,-115,0.3409789534963494,65.78753681359412]],[[-25,151,0,74],[47.5,151,0,71],[12,104.5,-1.5707963267948966,93],[12,12,-1.5707963267948966,92],[12,-80,-1.5707963267948966,92],[-21.5,-100.5,2.490965774670076,84.20213774008353]],[[-43.5,151,0,87],[46,151,0,92],[-50.5,115,2.3630909325806932,102.5329215423027],[20,50.5,2.4439683825195653,88.72992730753249],[72,-9.5,2.0899424410414196,72.56031973468694],[78.5,-74,1.2354719454798853,69.89277502002622],[33.5,-117.5,0.30373448584258683,70.21395872616783],[-31,-120,-0.25255427577805956,64.03124237432849],[-76.5,-89,-1.008298395725824,54.378304497290095]],[[8.5,147.5,3.048528924865375,75.32595834106594],[-59,133,-2.601173153319209,69.9714227381436],[67,118.5,2.2597207150097582,66.06814663663573],[73,59.5,1.1498057525426508,73.40980860893183],[27,18,0.25255427577805956,64.03124237432849],[28.5,1,2.8714394538783883,67.446274915669],[73.5,-36,1.9906762840004484,61.326992425847855],[69,-90.5,1.0004130451449549,62.96824596572466],[13,-121.5,0.11487660541689913,78.5175139698144],[-54,-107,-0.5961991412974801,67.67569726275453]],[[56,106.5,-1.5707963267948966,89],[17.5,62,0,77],[-60,62,0,78],[77.5,62,0,43],[-74.5,30.5,2.2318394956455836,79.81227975693966],[56,14.5,-1.5707963267948966,95],[-24,-32,2.2686991493899535,80.91971329657565],[56,-79,-1.5707963267948966,92],[29,-94,2.2873380008913005,82.21921916437788]],[[35,139,2.8112952987605397,74],[-39,135,-2.7522759317566523,84.30895563343198],[80,96,1.8828384483574299,65.14598989960933],[73.5,32.5,1.1010138254362145,72.89718787443039],[20,-4.5,0.121027219809205,74.54528824815154],[-51,1,-0.2860514417173182,70.88018058667741],[-83.5,-20.5,1.6183794300718801,63.071388124885914],[-77.5,-88,1.695151321341658,72.56031973468694],[-34,-124,3.141592653589793,78],[46.5,-124,3.141592653589793,83]],[[22,142.5,-0.22581168154335537,75.92759709091287],[-45,135,0.4899573262537283,68],[74.5,100.5,-1.1374424777128656,73.824115301167],[-83,80,1.368474698416593,79.62411694957754],[73,38,-2.1010120995715265,67.23094525588644],[-54,18,2.58542642346934,87.13208364316787],[-81,2,1.8217990134379312,80.5232885567896],[19.5,2,-2.9521124957086458,74.33034373659254],[-41,-67,2.356194490192345,84.8528137423857],[27.5,-112,2.7700747984430842,82.63776376451628]],[[-18,113,-1.3382393849899876,78.10249675906655],[3,39.5,-1.244826388155251,74.94664769020693],[34,-30.5,-1.0673969423982426,78.77182237323191],[71.5,-93.5,-0.9950380092716609,67.95586803212802],[45,-122,3.141592653589793,90],[-45,-122,3.141592653589793,90],[-90,-99.5,1.5707963267948966,45]],[[-1.5,150.5,-0.012986282920172483,77.00649323271382],[-65,126,0.7853981633974483,70.71067811865476],[63,125,-0.7657928325402437,72.13875518748574],[-79.5,71,1.9074711461816238,63.56886030125127],[79,69.5,-1.8876208126631158,64.19501538281614],[-34.5,27.5,2.7686049317897323,74.09453421137081],[34.5,26.5,-2.7939857938338912,73.38937252763509],[31.5,-1,2.6971734436886945,69.77822009767804],[-34,-2,-2.701750070774057,75.15317691222374],[72.5,-42.5,1.9150150097773644,56.302753041036986],[-74,-48,-1.7681918866447774,61.18823416311342],[59,-95.5,0.8559877532163219,70.178344238091],[-55.5,-101,-0.7538297069096702,67.20863039818622],[2.5,-123,0.029841884667109377,67.02984409947557]],[[-26.5,137.5,-0.3372531883216586,81.59656855530139],[40.5,95,-0.7940935964092268,81.3203541556479],[79,26.5,-1.3228414819792058,81.49233092751736],[51,10,-0.5442804849459799,88.83692925805124],[-23,26.5,0.17863100651394934,73.16419889536138],[-73.5,-10,1.1205707305341817,66.64082832618453],[80.5,-52.5,-1.782753964037516,80.80841540334768],[-75,-72,1.9566789961929705,69.07966415668217],[42,-109,-2.6260436461308143,68.96375859826668],[-25,-115,2.852617243597227,77.20103626247513]]]
+const canvas=document.querySelector('canvas')
+const {PI,sin,cos,abs,hypot,floor}=Math,T=2*PI
+const clamp=t=>Math.min(1,Math.max(0,t)),ease=t=>t*t*(3-2*t)
+let g=canvas.getContext('2d'),bg,W,H,K,tall,Y,ink,gold,seed
+function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function local(x,y,r,fn){g.save();g.translate(x,y);g.rotate(r);fn();g.restore()}
+function path(s,fill,b,w=1){const q=new Path2D(s);if(fill){g.fillStyle=fill;g.fill(q)}if(b){g.strokeStyle=b;g.lineWidth=w;g.stroke(q)}}
+function line(x,y,u,v,c,w){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function oval(x,y,r,h,c,a=0){g.beginPath();g.ellipse(x,y,r,h,a,0,T);g.fillStyle=c;g.fill()}
+function dot(x,y,r,c){oval(x,y,r,r,c)}
+function ring(x,y,r,b,w){g.beginPath();g.arc(x,y,r,0,T);g.strokeStyle=b;g.lineWidth=w;g.stroke()}
+function grad(x,y,u,v,...cs){const l=g.createLinearGradient(x,y,u,v);cs.forEach((c,i)=>l.addColorStop(i/(cs.length-1),c));return l}
+function radial(x,y,r,...cs){let l=g.createRadialGradient(x,y,0,x,y,r);cs.forEach((c,i)=>l.addColorStop(i/(cs.length-1),c));return l}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function label(txt,y,size,color,face='Georgia,serif',sp=0){g.fillStyle=color;g.font=size+'px '+face;g.textAlign='center';g.letterSpacing=sp+'px';g.fillText(txt,0,y);g.letterSpacing='0px'}
+function pin(x,y,r){dot(x+1,y+2,r+1,'#231605aa');dot(x,y,r,radial(x-r*.38,y-r*.5,r*1.4,'#fff0b5','#c58238','#6f330e'));line(x-r*.56,y+r*.38,x+r*.56,y-r*.38,'#503012',r*.21)}
+function lumber(x,y,w,h,shade=0){
+ local(x,y,0,()=>{
+  rect(-w/2,-h/2+5,w,h,'#522a17')
+  rect(-w/2,-h/2,w,h,grad(0,-h/2,0,h/2,'#ffe6a5',shade?'#c77b42':'#e9a75c',shade?'#a0552c':'#c38042'))
+  for(let j=0;j<5;j++){
+   let v=(j-2)*h/6
+   path('M'+(-w*.46)+' '+v+' q'+w*.2+' '+sin(j*4)*5+' '+w*.55+' 0 t'+w*.36+' 0',null,'#71391c55',1)
+  }
+  for(let f of [-1,1]){dot(f*(w*.5-9),0,3.5,'#4d3127');dot(f*(w*.5-9)-1,-1,1.4,'#ede2cb')}
+ })
+}
+function background(){
+ bg=document.createElement('canvas');bg.width=canvas.width;bg.height=canvas.height
+ const main=g;g=bg.getContext('2d');seed=19
+ g.translate(bg.width/2,bg.height/2);g.scale(K,K);g.lineCap='round'
+ ink='#2f443e';gold='#804425'
+ let R=hypot(W,H)*.57
+ rect(-W/2,-H/2,W,H,radial(0,-90,R,...
+[ '#fff5ce','#a5d3cb','#638c86']))
+  for(let j=0;j<18;j++){
+   let x=(rng()-.5)*W,y=rng()*H*.6-H/2
+   oval(x,y,80+rng()*140,6+rng()*14,'#ffffff43')
+  }
+  for(let n=0;n<3;n++)for(let i=-W/2;i<W/2;i+=6){
+   let y=H*(.27+.066*n)+sin(i*.012+n)*22+sin(i*.03)*6
+   rect(i,y,7,H/2-y,['#97b8a3','#688f7f','#345657'][n])
+  }
+  for(let i=0;i<80;i++){
+   let x=(rng()-.5)*W,h=10+rng()*65
+   path('M'+x+' '+H/2+' l-21 0 21 -'+h+' 21 '+h+'Z','#264747')
+  }
+  for(let y of tall?[-47,331]:[154]){
+   for(let x of [-1,1])local(x*(tall?270:551),y+7,0,()=>{
+    rect(-14,0,28,55,'#744125');line(-54,4,0,44,'#ae6939',15);line(54,4,0,44,'#ae6939',15)
+   })
+   lumber(0,y,tall?670:1270,23)
+  }
+ let im=g.getImageData(0,0,bg.width,bg.height)
+ for(let i=0;i<im.data.length;i+=4){let v=(rng()-.5)*14;for(let j=0;j<3;j++)im.data[i+j]+=v}
+ g.putImageData(im,0,0);g=main
+}
+function ladder(x,top,base,dir){
+ const dx=dir*Math.min(46,(base-top)*.21)
+ for(let w of [12,8])for(let j of [-16,16])line(x+j+dx,base,x+j,top-8,w===12?'#603819':'#e7a454',w)
+ for(let y=base-14;y>top-3;y-=19){
+  const u=x+dx*(y-top)/(base-top)
+  line(u-16,y,u+16,y,'#683b1c',7);line(u-16,y-1,u+16,y-1,'#ffd389',4)
+ }
+ return dx
+}
+function rig(x,top,f){
+ const b=141,h=b-top,n=Math.max(1,Math.ceil(h/74))
+ for(let j=0;j<n;j++){
+  const low=b-j*h/n,high=low-h/n,k=clamp(f*n-j)
+  if(!k)break
+  const y=low-(low-high)*ease(clamp(k*2))
+  for(let side of [-1,1]){
+   const u=x+side*44
+   line(u,low,u,y,'#394c51',7);line(u-1,low,u-1,y,'#b3cecd',2)
+   const q=clamp((k-.4)/.45)
+   line(u,low,u-88*side*q,low-(low-high)*q,'#6e5036',4)
+   if(k>.87)pin(u,high,4)
+  }
+  if(k>.85)lumber(x,high+4,108,8,1)
+ }
+}
+function builder(x,y,dir,walk,hit,climbing){
+ local(x,y,0,()=>{
+  g.scale(dir,1)
+  for(let j of [-1,1]){
+   let dy=climbing?7*(1+j*sin(walk)):0
+   line(j*5,-23,j*9,-4-dy,'#1c4153',10)
+   line(j*9-3,-3-dy,j*9+6,-3-dy,'#39241b',6)
+  }
+  rect(-12,-40,25,21,'#d47220');rect(-10,-34,21,14,'#29566b')
+  rect(-12,-25,25,6,'#624025');rect(-10,-23,9,9,'#a15c25')
+  dot(1,-48,13,'#efb478');oval(-6,-48,6,9,'#56331a');dot(8,-49,2,'#1e1a12')
+  oval(0,-57,15,10,'#e59313');rect(-15,-57,36,5,'#ffce40');rect(-2,-66,4,10,'#ffda6b')
+  line(-9,-36,-13,-26,'#f1a040',8)
+  if(climbing)line(8,-35,17,-46+6*sin(walk),'#c9762f',8)
+  else{
+   line(9,-35,16,-29,'#ffab47',9)
+   local(16,-29,-1.72*hit,()=>{
+    line(0,0,17,2,'#643b1c',5)
+    rect(13,-6,10,17,'#263039');rect(13,8,10,3,'#d8e6e1')
+   })
+   dot(16,-29,4,'#ffe2bd')
+  }
+ })
+}
+function timber(d,u,id,minute,fall){
+ const data=wood[d],z=u*data.length,method=(minute+id)%3
+ let task
+ for(let i=0;i<Math.ceil(z);i++){
+  let [x,y,a,l]=data[i],f=clamp(z-i)
+  x*=.88;y=y*.88+1
+  const len=l*.88+17,at=len/2-9
+  if(fall!==null){
+   // Release lower joints first. Each beam keeps its grain and original pose.
+   const phase=(i*37+id*23+d*13)%101/101
+   const dt=Math.max(0,fall-(115-y)*.0014-phase*.21)
+   const dir=(i+id+d)%2?1:-1
+   const spin=dir*(1.3+phase*4)*dt
+   const dx=(x*.56+dir*(45+phase*85))*dt
+   const dy=Math.max(1120,H*.59)*dt*dt-(25+phase*70)*dt
+   local(x+dx,y+dy,a+spin,()=>lumber(0,0,len,30,i%2))
+   continue
+  }
+  const side=sin(a)>0?-1:1
+  const U=x+side*cos(a)*at,V=y+side*sin(a)*at
+  let dir=U<0?-1:1,X=U-34*dir,F=Math.min(141,V+18)
+  const h=1-ease(clamp(f/.51)),ang=a+.22*h
+  local(x+24*sin(PI*h),y-h*(H+180),ang,()=>{
+   if(h>0)for(let v of [-1,1])line(v*l*.26,0,-H*sin(ang),-H*cos(ang),'#5c4532',2)
+   lumber(0,0,len,30,i%2)
+  })
+  if(f<1)task={X,F,V,dir,f}
+ }
+ if(!task)return
+ let {X,F,V,dir,f}=task
+ let arrival=clamp(f/.5),leave=clamp((f-.8)/.2)
+ const lift=ease(arrival)*(1-ease(leave))
+ let hit=abs(sin(PI*3*clamp((f-.52)/.28)))
+ if(method===0){
+  let y=F-(H+120)*(1-lift)
+  for(let i of [-34,34])line(X+i,-H,X+i,y,'#473325',3)
+  lumber(X,y+5,86,10,1)
+  builder(X,y,dir,0,hit,false)
+ }else{
+  let assemble=clamp(f/.25)*(1-clamp((f-.93)/.07))
+  let climb=ease(clamp((f-.19)/.31))*(1-ease(clamp((f-.8)/.14)))
+  let foot=141,top=Math.min(F,foot-1),dx=0
+  if(method===1)dx=ladder(X,foot-(foot-top)*assemble,foot,-dir)
+  else{
+   rig(X,top,assemble)
+   if(assemble>.6)dx=ladder(X-28*dir,foot-(foot-top)*clamp((assemble-.6)/.4),foot,-dir)
+   dx-=28*dir
+  }
+  const walk=(1-climb)*Math.max(1,(foot-top)/34)*T
+  const shift=(1-climb)*dx-(method===2?28*dir*climb*clamp((1-climb)*10):0)
+  const entry=(1-clamp(f/.18)+clamp((f-.94)/.06))*dir*74
+  g.save();g.globalAlpha=clamp(f/.07)*(1-clamp((f-.95)/.05))
+  builder(X+shift-entry,foot-(foot-top)*climb,dir,walk,hit,climb>0&&climb<1)
+  g.restore()
+ }
+}
+function digits(d){return ('0'+d.getHours()).slice(-2)+('0'+d.getMinutes()).slice(-2)}
+function draw(ms){
+ const d=new Date(ms),now=digits(d),before=digits(new Date(ms-60000)),s=ms%60000/1000,t=ms/1000
+ g.resetTransform();g.drawImage(bg,0,0);g.translate(canvas.width/2,canvas.height/2);g.scale(K,K);g.lineCap='round';g.lineJoin='round'
+ label(d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase(),-Y-101,23,gold,'sans-serif',6)
+ label(d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),-Y-46,42,ink,'Georgia,serif',2)
+ for(let j of [-1,1]){
+  let x=tall?j*33:0,y=tall?0:j*47
+  pin(x,y,13)
+ }
+ for(let i=0;i<4;i++){
+  let x=tall?(i%2?147:-147):[-486,-183,183,486][i],y=tall?(i<2?-201:177):0
+  const changed=now[i]!==before[i],old=changed&&s<2,n=+(old?before[i]:now[i]),u=old||!changed?1:clamp((s-2)/57)
+  local(x,y,0,()=>{
+   timber(n,u,i,d.getMinutes(),old?s:null)
+  })
+ }
+ label('Hideto Ogawa',Y+99,32,'#fffbdf')
+ label('CREATED WITH CODEX',Y+129,13,'#fffbdf','sans-serif',3)
+}
+function resize(innerWidth,innerHeight){
+ const ratio=Math.min(1,1280/Math.max(innerWidth,innerHeight))
+ canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio
+ tall=innerHeight>innerWidth;K=Math.min(canvas.width/(tall?830:1580),canvas.height/(tall?1480:920))
+ W=canvas.width/K;H=canvas.height/K;Y=tall?362:176
+ background()
+}
+
+let lastSize=''
+function render(w,h){
+ const size=w+'x'+h
+ if(lastSize!==size){resize(w,h);lastSize=size}
+ draw(Date.now())
+ return canvas.toDataURL('image/jpeg',0.9).split(',')[1]
+}
+</script></html>

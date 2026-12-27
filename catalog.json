@@ -93,7 +93,7 @@
     "kind": "刺繍",
     "desc": "色糸をひと針ずつ渡し、数字に小さな花を咲かせます。",
     "exe": "EmbroideryClock.exe",
-    "android": false
+    "android": true
   },
   {
     "slug": "glass",
@@ -101,15 +101,15 @@
     "kind": "ステンドグラス",
     "desc": "花で縁取った窓に色ガラスをはめ、光を通します。",
     "exe": "GlassClock.exe",
-    "android": false
+    "android": true
   },
   {
     "slug": "timber",
     "title": "大工の時計",
     "kind": "木工",
-    "desc": "大工が吊り台、はしご、足場を使い分けて木材を組みます。",
+    "desc": "木材が一本ずつ崩れ落ち、大工が吊り台やはしご、足場で次の数字を組みます。",
     "exe": "TimberClock.exe",
-    "android": false
+    "android": true
   },
   {
     "slug": "brass",
@@ -117,6 +117,6 @@
     "kind": "機械仕掛け",
     "desc": "大小の歯車がかみ合い、時を刻みながら回り続けます。",
     "exe": "BrassClock.exe",
-    "android": false
+    "android": true
   }
 ]

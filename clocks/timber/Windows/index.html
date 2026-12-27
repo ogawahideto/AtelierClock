@@ -108,13 +108,24 @@ function builder(x,y,dir,walk,hit,climbing){
   }
  })
 }
-function timber(d,u,id,minute){
+function timber(d,u,id,minute,fall){
  const data=wood[d],z=u*data.length,method=(minute+id)%3
  let task
  for(let i=0;i<Math.ceil(z);i++){
   let [x,y,a,l]=data[i],f=clamp(z-i)
   x*=.88;y=y*.88+1
   const len=l*.88+17,at=len/2-9
+  if(fall!==null){
+   // Release lower joints first. Each beam keeps its grain and original pose.
+   const phase=(i*37+id*23+d*13)%101/101
+   const dt=Math.max(0,fall-(115-y)*.0014-phase*.21)
+   const dir=(i+id+d)%2?1:-1
+   const spin=dir*(1.3+phase*4)*dt
+   const dx=(x*.56+dir*(45+phase*85))*dt
+   const dy=Math.max(1120,H*.59)*dt*dt-(25+phase*70)*dt
+   local(x+dx,y+dy,a+spin,()=>lumber(0,0,len,30,i%2))
+   continue
+  }
   const side=sin(a)>0?-1:1
   const U=x+side*cos(a)*at,V=y+side*sin(a)*at
   let dir=U<0?-1:1,X=U-34*dir,F=Math.min(141,V+18)
@@ -165,10 +176,9 @@ function draw(ms){
  }
  for(let i=0;i<4;i++){
   let x=tall?(i%2?147:-147):[-486,-183,183,486][i],y=tall?(i<2?-201:177):0
-  const changed=now[i]!==before[i],old=changed&&s<1.5,n=+(old?before[i]:now[i]),u=old||!changed?1:clamp((s-1.5)/57)
+  const changed=now[i]!==before[i],old=changed&&s<2,n=+(old?before[i]:now[i]),u=old||!changed?1:clamp((s-2)/57)
   local(x,y,0,()=>{
-   if(old){g.globalAlpha=1-s/1.5;g.translate(0,60*s*s)}
-   timber(n,u,i,d.getMinutes())
+   timber(n,u,i,d.getMinutes(),old?s:null)
   })
  }
  label('Hideto Ogawa',Y+99,32,'#fffbdf')
