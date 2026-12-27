@@ -9,9 +9,18 @@ h1,h2{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif;l
 footer{border-top:1px solid #b7bda9;margin-top:60px;padding:27px 0 44px;gap:14px;font-size:13px}footer i{font:italic 19px Georgia,serif}a:focus-visible,button:focus-visible{outline:3px solid #c84f1d;outline-offset:3px}
 @media(max-width:1140px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.grid{grid-template-columns:1fr;gap:35px}section{padding:28px 0 22px}header nav{gap:10px}.brand{font-size:19px}.row nav{gap:5px}button{font-size:13px;padding:5px 10px}.links a{padding:8px;font-size:12px}section p{font-size:14px}header{padding:16px 0}output{font-size:15px}}
+
+.movie{margin-left:auto;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;color:#24594e;padding:4px 0}
+.movie:hover{color:#ac462c}
+dialog{width:min(960px,94vw);max-width:none;border:none;background:#faf8f1;color:#193c34;padding:0;border-radius:12px}
+dialog::backdrop{background:#081a19cc}
+dialog video{display:block;width:100%;max-height:72vh;background:#101b1c;aspect-ratio:16/9}
+.filmbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.filmbar a{font-size:14px;text-underline-offset:4px}
+.filmbar button{padding:4px 12px}
 </style></head><body>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235148" stroke-width="1.7"><circle cx="16" cy="16" r="14"/><path d="M16 5v3m0 16v3M5 16h3m16 0h3M16 9v7l6 4"/><circle cx="16" cy="16" r="2" stroke="#a4452b" fill="#a4452b"/><symbol id="dl" viewBox="0 0 16 16"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol></svg>Atelier Clock</div><nav><a href="#guide" onclick="document.querySelector('details').open=true">使い方</a><a href="https://github.com/ogawahideto/AtelierClock">GitHub ↗</a></nav></header>
-<main><section><h1>手しごとの時計</h1><p>ひと筆ずつ、一片ずつ。時刻をつくる16の時計。<br>好きな絵を選ぶと、今の時刻で動き始めます。</p></section>
+<main><section><h1>手しごとの時計</h1><p>ひと筆ずつ、一片ずつ。時刻をつくる16の時計。<br>好きな絵を選ぶと、今の時刻で動き始めます。<br>「紹介動画」では1分の変化を12秒でご覧いただけます。</p></section>
 <details id="guide"><summary>ダウンロードと壁紙の設定方法</summary>
 <p><b>ブラウザ</b>　画像を押すと別タブで時計が開きます。HTMLを保存すればオフラインでも使えます。</p>
 <p><b>Windows 10 / 11（x64）</b>　ZIPを展開して中のEXEを起動します。通知領域のアイコンから終了や自動起動の設定ができます。WebView2 が必要です。EXEはコード署名されていません。安全性を確認のうえご利用ください。</p>
@@ -20,74 +29,93 @@ footer{border-top:1px solid #b7bda9;margin-top:60px;padding:27px 0 44px;gap:14px
 <div class="row"><nav aria-label="絞り込み"><button aria-pressed="true" data-key="all">すべて</button><button data-key="paint">絵画と砂</button><button data-key="carve">彫刻</button><button data-key="craft">自然と手しごと</button><button data-key="android">Android 対応</button></nav><output>16 / 16</output></div>
 <div class="grid"><article id="oil" data-group="paint" data-apk="1">
 <a class="photo" href="view/oil.html" target="_blank" rel="noopener" aria-label="花鳥のアトリエを別タブで再生"><img src="thumbs/oil.jpg" width="800" height="450" alt="花鳥のアトリエのプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>01</small>油絵</div><h2>花鳥のアトリエ</h2><p>花や鳥をかたどった数字に、油絵の具を重ねます。</p>
+<div class="meta"><small>01</small>油絵<a class="movie" href="videos/oil.mp4" aria-label="花鳥のアトリエの紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>花鳥のアトリエ</h2><p>花や鳥をかたどった数字に、油絵の具を重ねます。</p>
 <div class="links"><a download href="files/oil-windows.zip" aria-label="花鳥のアトリエ Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/oil.apk" aria-label="花鳥のアトリエ Android 941 KB" title="Android · 941 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/oil.html" aria-label="花鳥のアトリエ HTML 22 KB" title="HTML · 22 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/oil-source.zip" aria-label="花鳥のアトリエ ソース 956 KB" title="ソース · 956 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="watercolor" data-group="paint" data-apk="1">
 <a class="photo" href="view/watercolor.html" target="_blank" rel="noopener" aria-label="水彩の庭を別タブで再生"><img src="thumbs/watercolor.jpg" width="800" height="450" alt="水彩の庭のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>02</small>水彩</div><h2>水彩の庭</h2><p>淡い色から順に、透明感のある水彩の数字を描きます。</p>
+<div class="meta"><small>02</small>水彩<a class="movie" href="videos/watercolor.mp4" aria-label="水彩の庭の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>水彩の庭</h2><p>淡い色から順に、透明感のある水彩の数字を描きます。</p>
 <div class="links"><a download href="files/watercolor-windows.zip" aria-label="水彩の庭 Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/watercolor.apk" aria-label="水彩の庭 Android 1.5 MB" title="Android · 1.5 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/watercolor.html" aria-label="水彩の庭 HTML 26 KB" title="HTML · 26 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/watercolor-source.zip" aria-label="水彩の庭 ソース 1.5 MB" title="ソース · 1.5 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="nest" data-group="craft" data-apk="1">
 <a class="photo" href="view/nest.html" target="_blank" rel="noopener" aria-label="小鳥の枝時計を別タブで再生"><img src="thumbs/nest.jpg" width="800" height="450" alt="小鳥の枝時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>03</small>小鳥</div><h2>小鳥の枝時計</h2><p>6種類の小鳥が枝をくわえて、下から数字を組み立てます。</p>
+<div class="meta"><small>03</small>小鳥<a class="movie" href="videos/nest.mp4" aria-label="小鳥の枝時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>小鳥の枝時計</h2><p>6種類の小鳥が枝をくわえて、下から数字を組み立てます。</p>
 <div class="links"><a download href="files/nest-windows.zip" aria-label="小鳥の枝時計 Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/nest.apk" aria-label="小鳥の枝時計 Android 6.8 MB" title="Android · 6.8 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/nest.html" aria-label="小鳥の枝時計 HTML 15 KB" title="HTML · 15 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/nest-source.zip" aria-label="小鳥の枝時計 ソース 6.8 MB" title="ソース · 6.8 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="sumi" data-group="paint" data-apk="1">
 <a class="photo" href="view/sumi.html" target="_blank" rel="noopener" aria-label="墨の暦を別タブで再生"><img src="thumbs/sumi.jpg" width="800" height="450" alt="墨の暦のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>04</small>水墨画・縦書き</div><h2>墨の暦</h2><p>毛筆が漢数字を一画ずつ縦に書きます。日付も和暦です。</p>
+<div class="meta"><small>04</small>水墨画・縦書き<a class="movie" href="videos/sumi.mp4" aria-label="墨の暦の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>墨の暦</h2><p>毛筆が漢数字を一画ずつ縦に書きます。日付も和暦です。</p>
 <div class="links"><a download href="files/sumi-windows.zip" aria-label="墨の暦 Windows 1.4 MB" title="Windows · 1.4 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/sumi.apk" aria-label="墨の暦 Android 613 KB" title="Android · 613 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/sumi.html" aria-label="墨の暦 HTML 479 KB" title="HTML · 479 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/sumi-source.zip" aria-label="墨の暦 ソース 972 KB" title="ソース · 972 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="ink" data-group="paint" data-apk="1">
 <a class="photo" href="view/ink.html" target="_blank" rel="noopener" aria-label="墨の暦 横書きを別タブで再生"><img src="thumbs/ink.jpg" width="800" height="450" alt="墨の暦 横書きのプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>05</small>水墨画・横書き</div><h2>墨の暦 横書き</h2><p>松や竹をあしらった数字を、新しい和紙に描きます。</p>
+<div class="meta"><small>05</small>水墨画・横書き<a class="movie" href="videos/ink.mp4" aria-label="墨の暦 横書きの紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>墨の暦 横書き</h2><p>松や竹をあしらった数字を、新しい和紙に描きます。</p>
 <div class="links"><a download href="files/ink-windows.zip" aria-label="墨の暦 横書き Windows 1.4 MB" title="Windows · 1.4 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/ink.apk" aria-label="墨の暦 横書き Android 1.2 MB" title="Android · 1.2 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/ink.html" aria-label="墨の暦 横書き HTML 485 KB" title="HTML · 485 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/ink-source.zip" aria-label="墨の暦 横書き ソース 1.6 MB" title="ソース · 1.6 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="sand" data-group="paint" data-apk="1">
 <a class="photo" href="view/sand.html" target="_blank" rel="noopener" aria-label="砂の星暦を別タブで再生"><img src="thumbs/sand.jpg" width="800" height="450" alt="砂の星暦のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>06</small>色砂</div><h2>砂の星暦</h2><p>色の違う砂を少しずつ重ねて、砂絵を仕上げます。</p>
+<div class="meta"><small>06</small>色砂<a class="movie" href="videos/sand.mp4" aria-label="砂の星暦の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>砂の星暦</h2><p>色の違う砂を少しずつ重ねて、砂絵を仕上げます。</p>
 <div class="links"><a download href="files/sand-windows.zip" aria-label="砂の星暦 Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/sand.apk" aria-label="砂の星暦 Android 709 KB" title="Android · 709 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/sand.html" aria-label="砂の星暦 HTML 11 KB" title="HTML · 11 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/sand-source.zip" aria-label="砂の星暦 ソース 725 KB" title="ソース · 725 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="lighttable" data-group="paint" data-apk="1">
 <a class="photo" href="view/lighttable.html" target="_blank" rel="noopener" aria-label="砂の灯りを別タブで再生"><img src="thumbs/lighttable.jpg" width="800" height="450" alt="砂の灯りのプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>07</small>サンドアート</div><h2>砂の灯り</h2><p>光を下から当てた砂の上を指でなぞって描きます。</p>
+<div class="meta"><small>07</small>サンドアート<a class="movie" href="videos/lighttable.mp4" aria-label="砂の灯りの紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>砂の灯り</h2><p>光を下から当てた砂の上を指でなぞって描きます。</p>
 <div class="links"><a download href="files/lighttable-windows.zip" aria-label="砂の灯り Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/lighttable.apk" aria-label="砂の灯り Android 641 KB" title="Android · 641 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/lighttable.html" aria-label="砂の灯り HTML 12 KB" title="HTML · 12 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/lighttable-source.zip" aria-label="砂の灯り ソース 650 KB" title="ソース · 650 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="stone" data-group="carve" data-apk="1">
 <a class="photo" href="view/stone.html" target="_blank" rel="noopener" aria-label="石刻の時計を別タブで再生"><img src="thumbs/stone.jpg" width="800" height="450" alt="石刻の時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>08</small>石・平面彫り</div><h2>石刻の時計</h2><p>ノミで石を少しずつ削り、溝を深くしていきます。</p>
+<div class="meta"><small>08</small>石・平面彫り<a class="movie" href="videos/stone.mp4" aria-label="石刻の時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>石刻の時計</h2><p>ノミで石を少しずつ削り、溝を深くしていきます。</p>
 <div class="links"><a download href="files/stone-windows.zip" aria-label="石刻の時計 Windows 1.9 MB" title="Windows · 1.9 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/stone.apk" aria-label="石刻の時計 Android 990 KB" title="Android · 990 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/stone.html" aria-label="石刻の時計 HTML 1.2 MB" title="HTML · 1.2 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/stone-source.zip" aria-label="石刻の時計 ソース 1.9 MB" title="ソース · 1.9 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="log" data-group="carve" data-apk="1">
 <a class="photo" href="view/log.html" target="_blank" rel="noopener" aria-label="丸太の時計を別タブで再生"><img src="thumbs/log.jpg" width="800" height="450" alt="丸太の時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>09</small>木・平面彫り</div><h2>丸太の時計</h2><p>年輪が見える丸太の断面に、彫刻刀で数字を刻みます。</p>
+<div class="meta"><small>09</small>木・平面彫り<a class="movie" href="videos/log.mp4" aria-label="丸太の時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>丸太の時計</h2><p>年輪が見える丸太の断面に、彫刻刀で数字を刻みます。</p>
 <div class="links"><a download href="files/log-windows.zip" aria-label="丸太の時計 Windows 1.8 MB" title="Windows · 1.8 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/log.apk" aria-label="丸太の時計 Android 902 KB" title="Android · 902 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/log.html" aria-label="丸太の時計 HTML 1.1 MB" title="HTML · 1.1 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/log-source.zip" aria-label="丸太の時計 ソース 1.7 MB" title="ソース · 1.7 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="stoneform" data-group="carve" data-apk="1">
 <a class="photo" href="view/stoneform.html" target="_blank" rel="noopener" aria-label="石の立体彫刻時計を別タブで再生"><img src="thumbs/stoneform.jpg" width="800" height="450" alt="石の立体彫刻時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>10</small>石・立体彫刻</div><h2>石の立体彫刻時計</h2><p>角石の外側を削り、内側をくり抜いて数字を残します。</p>
+<div class="meta"><small>10</small>石・立体彫刻<a class="movie" href="videos/stoneform.mp4" aria-label="石の立体彫刻時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>石の立体彫刻時計</h2><p>角石の外側を削り、内側をくり抜いて数字を残します。</p>
 <div class="links"><a download href="files/stoneform-windows.zip" aria-label="石の立体彫刻時計 Windows 1.6 MB" title="Windows · 1.6 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/stoneform.apk" aria-label="石の立体彫刻時計 Android 637 KB" title="Android · 637 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/stoneform.html" aria-label="石の立体彫刻時計 HTML 878 KB" title="HTML · 878 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/stoneform-source.zip" aria-label="石の立体彫刻時計 ソース 1.2 MB" title="ソース · 1.2 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="logform" data-group="carve" data-apk="1">
 <a class="photo" href="view/logform.html" target="_blank" rel="noopener" aria-label="丸太の立体彫刻時計を別タブで再生"><img src="thumbs/logform.jpg" width="800" height="450" alt="丸太の立体彫刻時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>11</small>木・立体彫刻</div><h2>丸太の立体彫刻時計</h2><p>木目を残したまま、丸太から立体の数字を削り出します。</p>
+<div class="meta"><small>11</small>木・立体彫刻<a class="movie" href="videos/logform.mp4" aria-label="丸太の立体彫刻時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>丸太の立体彫刻時計</h2><p>木目を残したまま、丸太から立体の数字を削り出します。</p>
 <div class="links"><a download href="files/logform-windows.zip" aria-label="丸太の立体彫刻時計 Windows 1.6 MB" title="Windows · 1.6 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/logform.apk" aria-label="丸太の立体彫刻時計 Android 641 KB" title="Android · 641 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/logform.html" aria-label="丸太の立体彫刻時計 HTML 872 KB" title="HTML · 872 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/logform-source.zip" aria-label="丸太の立体彫刻時計 ソース 1.2 MB" title="ソース · 1.2 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="embroidery" data-group="craft" data-apk="1">
 <a class="photo" href="view/embroidery.html" target="_blank" rel="noopener" aria-label="花刺繍の時計を別タブで再生"><img src="thumbs/embroidery.jpg" width="800" height="450" alt="花刺繍の時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>12</small>刺繍</div><h2>花刺繍の時計</h2><p>色糸をひと針ずつ渡し、数字に小さな花を咲かせます。</p>
+<div class="meta"><small>12</small>刺繍<a class="movie" href="videos/embroidery.mp4" aria-label="花刺繍の時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>花刺繍の時計</h2><p>色糸をひと針ずつ渡し、数字に小さな花を咲かせます。</p>
 <div class="links"><a download href="files/embroidery-windows.zip" aria-label="花刺繍の時計 Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/embroidery.apk" aria-label="花刺繍の時計 Android 65 KB" title="Android · 65 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/embroidery.html" aria-label="花刺繍の時計 HTML 7 KB" title="HTML · 7 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/embroidery-source.zip" aria-label="花刺繍の時計 ソース 81 KB" title="ソース · 81 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="glass" data-group="craft" data-apk="1">
 <a class="photo" href="view/glass.html" target="_blank" rel="noopener" aria-label="彩光の時計を別タブで再生"><img src="thumbs/glass.jpg" width="800" height="450" alt="彩光の時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>13</small>ステンドグラス</div><h2>彩光の時計</h2><p>花で縁取った窓に色ガラスをはめ、光を通します。</p>
+<div class="meta"><small>13</small>ステンドグラス<a class="movie" href="videos/glass.mp4" aria-label="彩光の時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>彩光の時計</h2><p>花で縁取った窓に色ガラスをはめ、光を通します。</p>
 <div class="links"><a download href="files/glass-windows.zip" aria-label="彩光の時計 Windows 1.1 MB" title="Windows · 1.1 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/glass.apk" aria-label="彩光の時計 Android 101 KB" title="Android · 101 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/glass.html" aria-label="彩光の時計 HTML 10 KB" title="HTML · 10 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/glass-source.zip" aria-label="彩光の時計 ソース 128 KB" title="ソース · 128 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="timber" data-group="craft" data-apk="1">
 <a class="photo" href="view/timber.html" target="_blank" rel="noopener" aria-label="大工の時計を別タブで再生"><img src="thumbs/timber.jpg" width="800" height="450" alt="大工の時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>14</small>木工</div><h2>大工の時計</h2><p>木材が一本ずつ崩れ落ち、大工が吊り台やはしご、足場で次の数字を組みます。</p>
+<div class="meta"><small>14</small>木工<a class="movie" href="videos/timber.mp4" aria-label="大工の時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>大工の時計</h2><p>木材が一本ずつ崩れ落ち、大工が吊り台やはしご、足場で次の数字を組みます。</p>
 <div class="links"><a download href="files/timber-windows.zip" aria-label="大工の時計 Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/timber.apk" aria-label="大工の時計 Android 73 KB" title="Android · 73 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/timber.html" aria-label="大工の時計 HTML 13 KB" title="HTML · 13 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/timber-source.zip" aria-label="大工の時計 ソース 90 KB" title="ソース · 90 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="brass" data-group="craft" data-apk="1">
 <a class="photo" href="view/brass.html" target="_blank" rel="noopener" aria-label="からくり時計を別タブで再生"><img src="thumbs/brass.jpg" width="800" height="450" alt="からくり時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>15</small>機械仕掛け</div><h2>からくり時計</h2><p>大小の歯車がかみ合い、時を刻みながら回り続けます。</p>
+<div class="meta"><small>15</small>機械仕掛け<a class="movie" href="videos/brass.mp4" aria-label="からくり時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>からくり時計</h2><p>大小の歯車がかみ合い、時を刻みながら回り続けます。</p>
 <div class="links"><a download href="files/brass-windows.zip" aria-label="からくり時計 Windows 1.0 MB" title="Windows · 1.0 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/brass.apk" aria-label="からくり時計 Android 73 KB" title="Android · 73 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/brass.html" aria-label="からくり時計 HTML 9 KB" title="HTML · 9 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/brass-source.zip" aria-label="からくり時計 ソース 92 KB" title="ソース · 92 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 <article id="snow" data-group="craft" data-apk="1">
 <a class="photo" href="view/snow.html" target="_blank" rel="noopener" aria-label="雪の森の時計を別タブで再生"><img src="thumbs/snow.jpg" width="800" height="450" alt="雪の森の時計のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>16</small>雪景色</div><h2>雪の森の時計</h2><p>冬の森に雪が降り、木々の枝に積もった雪が時刻を描きます。</p>
+<div class="meta"><small>16</small>雪景色<a class="movie" href="videos/snow.mp4" aria-label="雪の森の時計の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>雪の森の時計</h2><p>冬の森に雪が降り、木々の枝に積もった雪が時刻を描きます。</p>
 <div class="links"><a download href="files/snow-windows.zip" aria-label="雪の森の時計 Windows 1.1 MB" title="Windows · 1.1 MB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Windows</a><a download href="files/snow.apk" aria-label="雪の森の時計 Android 77 KB" title="Android · 77 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>Android</a><a download href="view/snow.html" aria-label="雪の森の時計 HTML 8 KB" title="HTML · 8 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>HTML</a><a download href="files/snow-source.zip" aria-label="雪の森の時計 ソース 138 KB" title="ソース · 138 KB"><svg width="14" height="14" aria-hidden="true"><use href="#dl"/></svg>ソース</a></div></article>
 </div></main>
 <footer><div><i>Hideto Ogawa</i>　 Created with Codex</div><a href="#">ページの先頭へ ↑</a></footer>
+<dialog aria-labelledby="filmTitle">
+<div class="filmbar"><strong id="filmTitle"></strong><button type="button" autofocus>閉じる ×</button></div>
+<video controls playsinline preload="none"></video>
+<div class="filmbar"><span>12秒・無音・早送り</span><a download>MP4を保存 ↓</a></div>
+</dialog>
 <script>
-for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+const modal=document.querySelector('dialog'),film=modal.querySelector('video')
+if(modal.showModal)for(const link of document.querySelectorAll('.movie')){
+ link.onclick=event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  modal.querySelector('strong').textContent=link.closest('article').querySelector('h2').textContent
+  film.src=modal.querySelector('a').href=link.href
+  modal.showModal()
+  film.play().catch(()=>{})
+ }
+}
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclose=()=>{film.pause();film.removeAttribute('src');film.load()}
+
+for(const button of document.querySelectorAll('nav button'))button.onclick=()=>{
  const k=button.dataset.key
- for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b===button))
  for(const a of document.querySelectorAll('article'))a.hidden=!(k==='all'||a.dataset.group===k||k==='android'&&a.dataset.apk==='1')
  document.querySelector('output').textContent=document.querySelectorAll('article:not([hidden])').length+' / 16'
 }

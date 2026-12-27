@@ -14,6 +14,6 @@ for i,item in enumerate(items,1):
  buttons+=link('HTML',f'view/{s}.html')+link('ソース',f'files/{s}-source.zip')
  cards+=f'''<article id="{s}" data-group="{category}" data-apk="{int(item['android'])}">
 <a class="photo" href="view/{s}.html" target="_blank" rel="noopener" aria-label="{title}を別タブで再生"><img src="thumbs/{s}.jpg" width="800" height="450" alt="{title}のプレビュー"><span>▶　時計を開く</span></a>
-<div class="meta"><small>{i:02}</small>{kind}</div><h2>{title}</h2><p>{desc}</p>
+<div class="meta"><small>{i:02}</small>{kind}<a class="movie" href="videos/{s}.mp4" aria-label="{title}の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>{title}</h2><p>{desc}</p>
 <div class="links">{buttons}</div></article>\n'''
 Path('docs/index.html').write_text(Path('gallery.html').read_text().replace('<!--cards-->',cards))
