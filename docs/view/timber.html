@@ -84,7 +84,7 @@ function rig(x,top,f){
   if(k>.85)lumber(x,high+4,108,8,1)
  }
 }
-function builder(x,y,dir,walk,hit,climbing){
+function builder(x,y,dir,walk,hit,climbing,reach){
  local(x,y,0,()=>{
   g.scale(dir,1)
   for(let j of [-1,1]){
@@ -99,22 +99,35 @@ function builder(x,y,dir,walk,hit,climbing){
   line(-9,-36,-13,-26,'#f1a040',8)
   if(climbing)line(8,-35,17,-46+6*sin(walk),'#c9762f',8)
   else{
-   line(9,-35,16,-29,'#ffab47',9)
-   local(16,-29,-1.72*hit,()=>{
+   const wrist=-29+reach
+   line(9,-35,16,wrist,'#ffab47',9)
+   local(16,wrist,-1.72*hit,()=>{
     line(0,0,17,2,'#643b1c',5)
     rect(13,-6,10,17,'#263039');rect(13,8,10,3,'#d8e6e1')
    })
-   dot(16,-29,4,'#ffe2bd')
+   dot(16,wrist,4,'#ffe2bd')
   }
  })
 }
+// Match endpoints in the original drawing before scaling to the stage.
+const joints=wood.map(row=>{
+ const placed=[]
+ return row.map(([x,y,a,l],i)=>{
+  const ends=[-1,1].map(sign=>[x+sign*cos(a)*l/2,y+sign*sin(a)*l/2])
+  const connected=ends.filter(([u,v])=>placed.some(([px,py])=>Math.hypot(u-px,v-py)<.01))
+  placed.push(...ends)
+  // The first timber is anchored at the lowest end on the base.
+  if(!i)return [ends[0][1]>=ends[1][1]?ends[0]:ends[1]]
+  return connected
+ })
+})
 function timber(d,u,id,minute,fall){
  const data=wood[d],z=u*data.length,method=(minute+id)%3
  let task
  for(let i=0;i<Math.ceil(z);i++){
   let [x,y,a,l]=data[i],f=clamp(z-i)
   x*=.88;y=y*.88+1
-  const len=l*.88+17,at=len/2-9
+  const len=l*.88+17
   if(fall!==null){
    // Release lower joints first. Each beam keeps its grain and original pose.
    const phase=(i*37+id*23+d*13)%101/101
@@ -126,30 +139,35 @@ function timber(d,u,id,minute,fall){
    local(x+dx,y+dy,a+spin,()=>lumber(0,0,len,30,i%2))
    continue
   }
-  const side=sin(a)>0?-1:1
-  const U=x+side*cos(a)*at,V=y+side*sin(a)*at
-  let dir=U<0?-1:1,X=U-34*dir,F=Math.min(141,V+18)
+  const points=joints[d][i],first=points[0],last=points[points.length-1]
+  const move=points.length===2?ease(clamp((f-.62)/.08)):0
+  const U=.88*(first[0]+(last[0]-first[0])*move)
+  const V=1+.88*(first[1]+(last[1]-first[1])*move)
+  let dir=first[0]<0?-1:1,X=U-34*dir,F=Math.min(141,V+18)
   const h=1-ease(clamp(f/.51)),ang=a+.22*h
   local(x+24*sin(PI*h),y-h*(H+180),ang,()=>{
    if(h>0)for(let v of [-1,1])line(v*l*.26,0,-H*sin(ang),-H*cos(ang),'#5c4532',2)
    lumber(0,0,len,30,i%2)
   })
-  if(f<1)task={X,F,V,dir,f}
+  if(f<1)task={X,F,V,dir,f,move,double:points.length===2}
  }
  if(!task)return
- let {X,F,V,dir,f}=task
+ let {X,F,V,dir,f,move,double}=task
  let arrival=clamp(f/.5),leave=clamp((f-.8)/.2)
  const lift=ease(arrival)*(1-ease(leave))
- let hit=abs(sin(PI*3*clamp((f-.52)/.28)))
- if(method===0){
+ // The hammer face is 34 units forward and 18 above the feet at impact.
+ const reach=V+18-F
+ const swing=double?(f<.66?(f-.52)/.10:(f-.70)/.10):(f-.52)/.28
+ const hit=move>0&&move<1?1:abs(cos(PI*(double?2:3)*clamp(swing)))
+ if(double||method===0){
   let y=F-(H+120)*(1-lift)
   for(let i of [-34,34])line(X+i,-H,X+i,y,'#473325',3)
   lumber(X,y+5,86,10,1)
-  builder(X,y,dir,0,hit,false)
+  builder(X,y,dir,0,hit,false,reach)
  }else{
   let assemble=clamp(f/.25)*(1-clamp((f-.93)/.07))
   let climb=ease(clamp((f-.19)/.31))*(1-ease(clamp((f-.8)/.14)))
-  let foot=141,top=Math.min(F,foot-1),dx=0
+  let foot=141,top=F,dx=0
   if(method===1)dx=ladder(X,foot-(foot-top)*assemble,foot,-dir)
   else{
    rig(X,top,assemble)
@@ -160,7 +178,7 @@ function timber(d,u,id,minute,fall){
   const shift=(1-climb)*dx-(method===2?28*dir*climb*clamp((1-climb)*10):0)
   const entry=(1-clamp(f/.18)+clamp((f-.94)/.06))*dir*74
   g.save();g.globalAlpha=clamp(f/.07)*(1-clamp((f-.95)/.05))
-  builder(X+shift-entry,foot-(foot-top)*climb,dir,walk,hit,climb>0&&climb<1)
+  builder(X+shift-entry,foot-(foot-top)*climb,dir,walk,hit,climb>0&&climb<1,reach)
   g.restore()
  }
 }
