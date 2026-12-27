@@ -128,11 +128,14 @@ function snow(n,id,age,drop){
   const puff=k++%4===0
   let r=rand(),q=rand(),j=rand()
   let t=drop?Math.max(0,age-.46*(1+sin(x*.06+y*.02+id))-.12*r):0
-  const depth=drop?1:clamp((age-.2-1.7*j-1.2*q)/54)
-  const size=(drop?1:clamp((age-.2-1.7*j-1.2*q)*2))*(8+14*Math.sqrt(depth))*(puff ? .98+.4*r:.64+.12*r)
-  if(!drop&&age<56){
-   const until=.2+1.7*j+1.2*q+52*r-age
-   if(until>0&&until<3)oval(x+sin(until*2)*5,y-8*depth-until*81,2.7,2.7,"#fff")
+  // A shelf starts collecting only when its first flake lands.
+  const landing=2+41*j
+  const depth=drop?1:clamp((age-landing)/(58+2*q-landing))
+  const size=(2*(drop?1:clamp((age-landing)*4))+20*Math.pow(depth,.79))*(puff ? .98+.4*r:.64+.12*r)
+  const until=landing-age
+  if(!drop&&until>0&&until<3){
+   const tx=x+(q-.5)*(puff?10:3),ty=y+4+3*sin(x*.13+y*.12)
+   oval(tx+sin(until*2)*5,ty-until*81,2,2,"#fff")
   }
   if(!size)continue
   const xx=x+(q-.5)*(puff?10:3)+t*(35*j-16),yy=y+4-8*depth+3*sin(x*.13+y*.12)+1450*t*t
