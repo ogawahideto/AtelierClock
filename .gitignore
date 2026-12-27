@@ -1,0 +1,7 @@
+**/out/
+*.p12
+*.keystore
+*.jks
+*.idsig
+*.exe
+__pycache__/
