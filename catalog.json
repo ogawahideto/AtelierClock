@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "oil",
+    "title": "花鳥のアトリエ",
+    "kind": "油絵",
+    "desc": "花や鳥をかたどった数字に、油絵の具を重ねます。",
+    "exe": "Atelier.exe",
+    "android": true
+  },
+  {
+    "slug": "watercolor",
+    "title": "水彩の庭",
+    "kind": "水彩",
+    "desc": "淡い色から順に、透明感のある水彩の数字を描きます。",
+    "exe": "Watercolor.exe",
+    "android": true
+  },
+  {
+    "slug": "nest",
+    "title": "小鳥の枝時計",
+    "kind": "小鳥",
+    "desc": "6種類の小鳥が枝をくわえて、下から数字を組み立てます。",
+    "exe": "NestClock.exe",
+    "android": true
+  },
+  {
+    "slug": "sumi",
+    "title": "墨の暦",
+    "kind": "水墨画・縦書き",
+    "desc": "毛筆が漢数字を一画ずつ縦に書きます。日付も和暦です。",
+    "exe": "SumiClock.exe",
+    "android": true
+  },
+  {
+    "slug": "ink",
+    "title": "墨の暦 横書き",
+    "kind": "水墨画・横書き",
+    "desc": "松や竹をあしらった数字を、新しい和紙に描きます。",
+    "exe": "InkClock.exe",
+    "android": true
+  },
+  {
+    "slug": "sand",
+    "title": "砂の星暦",
+    "kind": "色砂",
+    "desc": "色の違う砂を少しずつ重ねて、砂絵を仕上げます。",
+    "exe": "SandClock.exe",
+    "android": true
+  },
+  {
+    "slug": "lighttable",
+    "title": "砂の灯り",
+    "kind": "サンドアート",
+    "desc": "光を下から当てた砂の上を指でなぞって描きます。",
+    "exe": "LightTable.exe",
+    "android": true
+  },
+  {
+    "slug": "stone",
+    "title": "石刻の時計",
+    "kind": "石・平面彫り",
+    "desc": "ノミで石を少しずつ削り、溝を深くしていきます。",
+    "exe": "StoneClock.exe",
+    "android": true
+  },
+  {
+    "slug": "log",
+    "title": "丸太の時計",
+    "kind": "木・平面彫り",
+    "desc": "年輪が見える丸太の断面に、彫刻刀で数字を刻みます。",
+    "exe": "LogClock.exe",
+    "android": true
+  },
+  {
+    "slug": "stoneform",
+    "title": "石の立体彫刻時計",
+    "kind": "石・立体彫刻",
+    "desc": "角石の外側を削り、内側をくり抜いて数字を残します。",
+    "exe": "StoneFormClock.exe",
+    "android": true
+  },
+  {
+    "slug": "logform",
+    "title": "丸太の立体彫刻時計",
+    "kind": "木・立体彫刻",
+    "desc": "木目を残したまま、丸太から立体の数字を削り出します。",
+    "exe": "LogFormClock.exe",
+    "android": true
+  },
+  {
+    "slug": "embroidery",
+    "title": "花刺繍の時計",
+    "kind": "刺繍",
+    "desc": "色糸をひと針ずつ渡し、数字に小さな花を咲かせます。",
+    "exe": "EmbroideryClock.exe",
+    "android": false
+  },
+  {
+    "slug": "glass",
+    "title": "彩光の時計",
+    "kind": "ステンドグラス",
+    "desc": "花で縁取った窓に色ガラスをはめ、光を通します。",
+    "exe": "GlassClock.exe",
+    "android": false
+  },
+  {
+    "slug": "timber",
+    "title": "大工の時計",
+    "kind": "木工",
+    "desc": "大工が吊り台、はしご、足場を使い分けて木材を組みます。",
+    "exe": "TimberClock.exe",
+    "android": false
+  },
+  {
+    "slug": "brass",
+    "title": "からくり時計",
+    "kind": "機械仕掛け",
+    "desc": "大小の歯車がかみ合い、時を刻みながら回り続けます。",
+    "exe": "BrassClock.exe",
+    "android": false
+  }
+]
