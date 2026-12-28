@@ -1,5 +1,11 @@
 from pathlib import Path
-import json
+import json, hashlib, re
+
+def versioned(match):
+ path=match.group(2)
+ digest=hashlib.sha256((Path('docs')/path).read_bytes()).hexdigest()[:12]
+ return f'{match.group(1)}="{path}?v={digest}"'
+
 items=json.loads(Path('catalog.json').read_text())
 cards=''
 for i,item in enumerate(items,1):
@@ -16,4 +22,6 @@ for i,item in enumerate(items,1):
 <a class="photo" href="view/{s}.html" target="_blank" rel="noopener" aria-label="{title}を別タブで再生"><img src="thumbs/{s}.jpg" width="800" height="450" alt="{title}のプレビュー"><span>▶　時計を開く</span></a>
 <div class="meta"><small>{i:02}</small>{kind}<a class="movie" href="videos/{s}.mp4" aria-label="{title}の紹介動画を再生">▶ 紹介動画　12秒</a></div><h2>{title}</h2><p>{desc}</p>
 <div class="links">{buttons}</div></article>\n'''
-Path('docs/index.html').write_text(Path('gallery.html').read_text().replace('<!--cards-->',cards))
+html=Path('gallery.html').read_text().replace('<!--cards-->',cards)
+html=re.sub(r'(href|src)="((?:view/|files/|thumbs/|videos/|SHA256SUMS)[^"]+)"',versioned,html)
+Path('docs/index.html').write_text(html)
