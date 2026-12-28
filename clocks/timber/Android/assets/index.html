@@ -121,8 +121,19 @@ const joints=wood.map(row=>{
   return connected
  })
 })
+// Stable for the lifetime of a beam, including after a wallpaper redraw.
+function accessMethod(height,minute,id,index,double){
+ if(double)return 'sling'
+ if(height<=12)return 'ground'
+ let hash=Math.imul(minute,73856093)^Math.imul(id+1,19349663)^Math.imul(index+1,83492791)
+ hash=Math.imul(hash^(hash>>>16),0x45d9f3b)
+ const alternate=(hash>>>0)/4294967296<.2
+ if(height<100)return alternate && height>=54?'scaffold':'ladder'
+ if(height<180)return alternate?'sling':'scaffold'
+ return alternate?'scaffold':'sling'
+}
 function timber(d,u,id,minute,fall){
- const data=wood[d],z=u*data.length,method=(minute+id)%3
+ const data=wood[d],z=u*data.length
  let task
  for(let i=0;i<Math.ceil(z);i++){
   let [x,y,a,l]=data[i],f=clamp(z-i)
@@ -149,17 +160,24 @@ function timber(d,u,id,minute,fall){
    if(h>0)for(let v of [-1,1])line(v*l*.26,0,-H*sin(ang),-H*cos(ang),'#5c4532',2)
    lumber(0,0,len,30,i%2)
   })
-  if(f<1)task={X,F,V,dir,f,move,double:points.length===2}
+  if(f<1)task={index:i,X,F,V,dir,f,move,double:points.length===2}
  }
  if(!task)return
  let {X,F,V,dir,f,move,double}=task
  let arrival=clamp(f/.5),leave=clamp((f-.8)/.2)
  const lift=ease(arrival)*(1-ease(leave))
  // The hammer face is 34 units forward and 18 above the feet at impact.
+ const method=accessMethod(141-F,minute,id,task.index,double)
  const reach=V+18-F
  const swing=double?(f<.66?(f-.52)/.10:(f-.70)/.10):(f-.52)/.28
  const hit=move>0&&move<1?1:abs(cos(PI*(double?2:3)*clamp(swing)))
- if(double||method===0){
+ if(method==='ground'){
+  const step=1-ease(clamp(f/.38))+ease(leave)
+  g.save()
+  g.globalAlpha=clamp((1-step)*3)
+  builder(X-step*dir*74,141-abs(sin(step*PI*3))*3,dir,0,hit,false,V+18-141)
+  g.restore()
+ }else if(method==='sling'){
   let y=F-(H+120)*(1-lift)
   for(let i of [-34,34])line(X+i,-H,X+i,y,'#473325',3)
   lumber(X,y+5,86,10,1)
@@ -168,14 +186,14 @@ function timber(d,u,id,minute,fall){
   let assemble=clamp(f/.25)*(1-clamp((f-.93)/.07))
   let climb=ease(clamp((f-.19)/.31))*(1-ease(clamp((f-.8)/.14)))
   let foot=141,top=F,dx=0
-  if(method===1)dx=ladder(X,foot-(foot-top)*assemble,foot,-dir)
+  if(method==='ladder')dx=ladder(X,foot-(foot-top)*assemble,foot,-dir)
   else{
    rig(X,top,assemble)
    if(assemble>.6)dx=ladder(X-28*dir,foot-(foot-top)*clamp((assemble-.6)/.4),foot,-dir)
    dx-=28*dir
   }
   const walk=(1-climb)*Math.max(1,(foot-top)/34)*T
-  const shift=(1-climb)*dx-(method===2?28*dir*climb*clamp((1-climb)*10):0)
+  const shift=(1-climb)*dx-(method==='scaffold'?28*dir*climb*clamp((1-climb)*10):0)
   const entry=(1-clamp(f/.18)+clamp((f-.94)/.06))*dir*74
   g.save();g.globalAlpha=clamp(f/.07)*(1-clamp((f-.95)/.05))
   builder(X+shift-entry,foot-(foot-top)*climb,dir,walk,hit,climb>0&&climb<1,reach)
@@ -196,7 +214,7 @@ function draw(ms){
   let x=tall?(i%2?147:-147):[-486,-183,183,486][i],y=tall?(i<2?-201:177):0
   const changed=now[i]!==before[i],old=changed&&s<2,n=+(old?before[i]:now[i]),u=old||!changed?1:clamp((s-2)/57)
   local(x,y,0,()=>{
-   timber(n,u,i,d.getMinutes(),old?s:null)
+   timber(n,u,i,Math.floor(ms/60000),old?s:null)
   })
  }
  label('Hideto Ogawa',Y+99,32,'#fffbdf')
